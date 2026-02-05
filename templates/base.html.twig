@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+        {# Run `composer require symfony/webpack-encore-bundle` to start using Symfony UX #}
+        {% block stylesheets %}{% endblock %}
+
+        {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+    </head>
+    <body>
+        <header style="padding:10px; border-bottom:1px solid #eee">
+            <a href="/">Home</a> |
+            <a href="/notes">Notes</a> |
+            {% if app.user %}
+                <span>Hi {{ app.user.email }}</span> | <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/register">Register</a> | <a href="/login">Login</a>
+            {% endif %}
+        </header>
+        <main style="padding:20px">
+            {% block body %}{% endblock %}
+        </main>
+    </body>
+</html>
